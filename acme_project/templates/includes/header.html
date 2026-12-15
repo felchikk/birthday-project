@@ -1,0 +1,54 @@
+<header>
+  <nav class="navbar shadow-sm">
+    <div class="container">
+      {% with request.resolver_match.view_name as view_name %}
+        <ul class="nav nav-pills">
+          <!-- Главная -->
+          <li class="nav-item">
+            <a class="nav-link {% if view_name == 'pages:homepage' %} active {% endif %}" 
+              href="{% url 'pages:homepage' %}">
+              Главная
+            </a>
+          </li>
+
+          <!-- Список -->
+          <li class="nav-item">
+            <a class="nav-link {% if view_name == 'birthday:list' %} active {% endif %}" 
+              href="{% url 'birthday:list' %}">
+              Список дней рождения
+            </a>
+          </li>
+
+          <!-- Калькулятор -->
+          <li class="nav-item">
+            <a class="nav-link {% if view_name == 'birthday:create' %} active {% endif %}" 
+              href="{% url 'birthday:create' %}">
+              Калькулятор дней рождения
+            </a>
+          </li>
+
+          <!-- Блок авторизации -->
+          {% if user.is_authenticated %}
+            <li class="nav-item">
+              <span class="navbar-text ms-3 me-3">Пользователь: <b>{{ user.username }}</b></span>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link{% if view_name == 'password_change' %} active {% endif %}"
+                href="{% url 'password_change' %}">Изменить пароль</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'logout' %}">Выйти</a>
+            </li>
+          {% else %}
+            <li class="nav-item">
+              <a class="nav-link{% if view_name == 'login' %} active {% endif %}" href="{% url 'login' %}">Войти</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link{% if view_name == 'registration' %} active {% endif %}" href="{% url 'registration' %}">Регистрация</a>
+            </li>
+          {% endif %}
+        </ul>
+      {% endwith %}
+    </div>
+  </nav>
+</header>
